@@ -14,6 +14,8 @@
  * Requires PHP:            5.6
  * WC requires at least:    4.0
  * WC tested up to:         11.3.1
+ *
+ * @package search-exclude
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
