@@ -15,7 +15,7 @@ class Get extends Base {
 	 * Returns the plugin's current settings (excluded entries, taxonomies, and author state).
 	 *
 	 * @param \WP_REST_Request $request The current REST request (unused; this route takes no args).
-	 * @return \WP_REST_Response The settings, or a handled error response.
+	 * @return array|\WP_REST_Response The settings array, or a `code`/`message` response on error (see {@see Base::handle_response()}).
 	 */
 	public function callback( \WP_REST_Request $request ) {
 

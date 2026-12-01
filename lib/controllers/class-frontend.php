@@ -26,12 +26,13 @@ class Frontend {
 	}
 
 	/**
-	 * Filters the main search query to remove posts, taxonomies, and authors
+	 * Filters search queries to remove posts, taxonomies, and authors
 	 * that have been marked as excluded from search results.
 	 *
-	 * Hooked to `pre_get_posts`. Skipped for admin requests (other than AJAX)
-	 * and for REST requests, and can be disabled entirely via the
-	 * `searchexclude_filter_search` filter.
+	 * Hooked to `pre_get_posts`. Applies to any query with `is_search` set
+	 * (there is no `is_main_query()` check). Skipped for admin requests (other
+	 * than AJAX) and, on WordPress 6.5+, for REST requests. Can be
+	 * disabled entirely via the `searchexclude_filter_search` filter.
 	 *
 	 * @param \WP_Query $query The query to filter.
 	 * @return \WP_Query The filtered query.

@@ -363,7 +363,10 @@ class Backend {
 	/**
 	 * Saves the "Exclude from Search Results" metabox checkbox state for a post.
 	 *
-	 * Hooked to `post_updated` and `edit_attachment`.
+	 * Hooked to `post_updated` and `edit_attachment`. Quick Edit saves go
+	 * through `post_updated` too. Does nothing unless the request carries the
+	 * `sep_metabox_nonce` nonce (rendered in both the classic metabox and the
+	 * Quick Edit row) and the current user has the `edit_post` capability.
 	 *
 	 * @param int $post_id The ID of the post being saved.
 	 * @return int The same post ID, unchanged.
@@ -409,12 +412,6 @@ class Backend {
 		);
 	}
 
-	/**
-	 * Saves the excluded-posts list submitted from the plugin's settings page.
-	 *
-	 * Hooked to `admin_init`. Requires the `search_exclude_submit` nonce and
-	 * the capability checked by {@see check_permissions()}.
-	 */
 	public function save_options() {
 		if ( ! isset( $_POST['search_exclude_submit'] ) ) {
 			return;

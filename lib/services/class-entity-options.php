@@ -12,9 +12,9 @@ class Entity_Options {
 	);
 
 	/**
-	 * Builds the default settings shape for a fresh install: every searchable
-	 * post type and public taxonomy, plus the author entry, each starting
-	 * unexcluded.
+	 * Builds the default settings shape used whenever a settings entity is
+	 * built: every searchable post type and public taxonomy, plus the author
+	 * entry, each starting unexcluded.
 	 *
 	 * @return array The default settings args, keyed by `entries`, `taxonomies` and `author`.
 	 */
@@ -42,7 +42,7 @@ class Entity_Options {
 	}
 
 	/**
-	 * Maps every public, non-empty taxonomy to the default (unexcluded) entry shape.
+	 * Maps every public taxonomy that has at least one term to the default (unexcluded) entry shape.
 	 *
 	 * @return array Taxonomy name => default entry array.
 	 */

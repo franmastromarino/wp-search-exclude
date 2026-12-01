@@ -64,12 +64,16 @@ abstract class Base implements Route_Interface {
 	}
 
 	/**
-	 * Normalizes a route callback's return value into a REST response,
-	 * converting an array shaped like `['code' => ..., 'message' => ...]`
-	 * into an error response.
+	 * Passes a route callback's return value through to the REST response.
+	 *
+	 * On success the value is returned unchanged (an array from {@see Get},
+	 * a bool from {@see Post}). If it is an array containing `code` and
+	 * `message` keys, it is instead wrapped by `rest_ensure_response()` in a
+	 * plain `WP_REST_Response` carrying only those two keys. That response
+	 * has HTTP status 200 and is not a `WP_Error`.
 	 *
 	 * @param mixed $response The raw value returned by the route's callback.
-	 * @return \WP_REST_Response The normalized REST response.
+	 * @return mixed The unchanged value, or a `WP_REST_Response` for a `code`/`message` array.
 	 */
 	public function handle_response( $response ) {
 

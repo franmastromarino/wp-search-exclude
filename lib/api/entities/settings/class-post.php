@@ -16,7 +16,7 @@ class Post extends Base {
 	 * new settings (excluded entries, taxonomies, and author state).
 	 *
 	 * @param \WP_REST_Request $request The current REST request; its raw JSON body is the new settings.
-	 * @return \WP_REST_Response The save result, or a handled error response.
+	 * @return bool|\WP_REST_Response The save result, or a `code`/`message` response on error (see {@see Base::handle_response()}).
 	 */
 	public function callback( \WP_REST_Request $request ) {
 
