@@ -135,7 +135,7 @@ class Frontend {
 			$ids = isset( $excluded->author['ids'] ) ? $excluded->author['ids'] : array();
 			// Exclude all posts by author.
 			if ( $excluded->author['all'] ) {
-				$query->set( 'post__in', array( 0 ) ); // This returns no posts
+				$query->set( 'post__in', array( 0 ) ); // This returns no posts.
 				// Exclude by ids.
 			} else {
 				$query->set( 'author__not_in', $ids );
